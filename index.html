@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paw Pantry | Pet Shop</title>
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="store-header">
+    <!-- Spring offer -->
+    <section class="spring-offer" aria-labelledby="spring-offer-title">
+      <div class="header-container spring-offer__layout">
+        <h2 class="spring-offer__title" id="spring-offer-title">
+          New Spring offer
+        </h2>
+
+        <div
+          class="offer-countdown"
+          data-ends-at="2027-04-01T00:00:00+06:00"
+          role="group"
+          aria-label="Time remaining in the spring offer"
+        >
+          <div class="offer-countdown__unit">
+            <span>Days</span>
+            <strong data-unit="days">00</strong>
+          </div>
+
+          <div class="offer-countdown__unit">
+            <span>Hours</span>
+            <strong data-unit="hours">00</strong>
+          </div>
+
+          <div class="offer-countdown__unit">
+            <span>Min</span>
+            <strong data-unit="minutes">00</strong>
+          </div>
+
+          <div class="offer-countdown__unit">
+            <span>Sec</span>
+            <strong data-unit="seconds">00</strong>
+          </div>
+        </div>
+
+        <p class="spring-offer__ended mb-0" id="offer-ended" role="status" hidden>
+          Spring offer ended
+        </p>
+
+        <button class="btn spring-offer__button" type="button" data-shop-action="spring-offer">
+          Shop now
+        </button>
+      </div>
+    </section>
+
+    <!-- Utility bar -->
+    <div class="utility-bar">
+      <div class="header-container utility-bar__layout">
+        <nav class="utility-bar__links" aria-label="Store services">
+          <button class="utility-control" type="button" data-shop-action="sell">
+            <img class="store-icon" src="assets/icons/basket.svg" width="16" height="16" alt="">
+            <span>Sell on Paw Pantry</span>
+          </button>
+
+          <button class="utility-control" type="button" data-shop-action="order-tracking">
+            <img class="store-icon" src="assets/icons/cart.svg" width="16" height="16" alt="">
+            <span>Order Tracking</span>
+          </button>
+
+          <button class="utility-control" type="button" data-shop-action="recently-viewed">
+            <img class="store-icon" src="assets/icons/eye.svg" width="16" height="16" alt="">
+            <span>Recently Viewed</span>
+          </button>
+        </nav>
+
+        <div class="utility-bar__preferences" role="group" aria-label="Store preferences">
+          <div class="dropdown">
+            <button
+              class="utility-control"
+              type="button"
+              data-bs-toggle="dropdown"
+              data-preference-label="currency"
+              aria-expanded="false"
+              aria-label="Currency, USD"
+            >
+              <img class="store-icon" src="assets/icons/currency.svg" width="15" height="15" alt="">
+              <span data-preference-value>USD</span>
+              <img class="store-icon" src="assets/icons/chevron-down.svg" width="11" height="11" alt="">
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end store-dropdown">
+              <li><button class="dropdown-item" type="button" data-preference="currency" data-value="USD">USD</button></li>
+              <li><button class="dropdown-item" type="button" data-preference="currency" data-value="BDT">BDT</button></li>
+            </ul>
+          </div>
+
+          <div class="dropdown">
+            <button
+              class="utility-control"
+              type="button"
+              data-bs-toggle="dropdown"
+              data-preference-label="language"
+              aria-expanded="false"
+              aria-label="Language, English"
+            >
+              <img class="store-icon" src="assets/icons/flag-us.svg" width="17" height="17" data-preference-flag alt="">
+              <span data-preference-value>Eng</span>
+              <img class="store-icon" src="assets/icons/chevron-down.svg" width="11" height="11" alt="">
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end store-dropdown">
+              <li><button class="dropdown-item" type="button" data-preference="language" data-value="en">English</button></li>
+              <li><button class="dropdown-item" type="button" data-preference="language" data-value="bn" lang="bn">বাংলা</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logo, search, hotline and shopping actions -->
+    <div class="brand-bar">
+      <div class="header-container brand-bar__layout">
+        <a class="brand-link" href="index.html" aria-label="Paw Pantry home">
+          <img src="assets/images/brand/logo.svg" width="130" height="42" alt="Paw Pantry">
+        </a>
+
+        <form class="store-search" id="store-search" role="search">
+          <label class="visually-hidden" for="store-search-input">Search products</label>
+          <input
+            class="store-search__input"
+            id="store-search-input"
+            name="q"
+            type="search"
+            placeholder="Search anything..."
+            maxlength="120"
+            required
+          >
+          <button class="store-search__button" type="submit" aria-label="Search products">
+            <img class="store-icon" src="assets/icons/search.svg" width="18" height="18" alt="">
+          </button>
+        </form>
+
+        <a class="store-hotline" href="tel:+12025550147">
+          <span class="store-hotline__icon">
+            <img class="store-icon" src="assets/icons/hotline.svg" width="21" height="21" alt="">
+          </span>
+          <span>
+            <span class="store-hotline__label">Hotline 24/7</span>
+            <strong class="store-hotline__number">(202) 555-0147</strong>
+          </span>
+        </a>
+
+        <div class="header-actions" role="group" aria-label="Shopping tools">
+          <button class="header-action" type="button" aria-label="Compare products" data-shop-action="compare">
+            <img class="store-icon" src="assets/icons/compare.svg" width="20" height="20" alt="">
+          </button>
+
+          <button class="header-action" type="button" aria-label="Wishlist" data-shop-action="wishlist">
+            <img class="store-icon" src="assets/icons/heart.svg" width="20" height="20" alt="">
+          </button>
+
+          <button class="header-action" type="button" aria-label="Account" data-shop-action="account">
+            <img class="store-icon" src="assets/icons/account.svg" width="20" height="20" alt="">
+          </button>
+
+          <button class="header-action" type="button" aria-label="Cart, 0 items" data-shop-action="cart">
+            <img class="store-icon" src="assets/icons/bag.svg" width="20" height="20" alt="">
+            <span class="header-action__count" id="cart-count" aria-hidden="true">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main navigation -->
+    <nav class="store-nav" aria-label="Main navigation">
+      <div class="header-container store-nav__layout">
+        <div class="dropdown store-nav__categories">
+          <button class="store-nav__link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Categories
+            <img class="store-icon" src="assets/icons/chevron-down.svg" width="12" height="12" alt="">
+          </button>
+
+          <ul class="dropdown-menu store-dropdown">
+            <li><button class="dropdown-item" type="button" data-shop-action="category" data-value="Cat">Cat</button></li>
+            <li><button class="dropdown-item" type="button" data-shop-action="category" data-value="Dog">Dog</button></li>
+            <li><button class="dropdown-item" type="button" data-shop-action="category" data-value="Parrot">Parrot</button></li>
+            <li><button class="dropdown-item" type="button" data-shop-action="category" data-value="Fish">Fish</button></li>
+            <li><button class="dropdown-item" type="button" data-shop-action="category" data-value="Horse">Horse</button></li>
+            <li><button class="dropdown-item" type="button" data-shop-action="category" data-value="Rabbit">Rabbit</button></li>
+            <li><button class="dropdown-item" type="button" data-shop-action="category" data-value="Hen">Hen</button></li>
+            <li><button class="dropdown-item" type="button" data-shop-action="category" data-value="Tortoise">Tortoise</button></li>
+          </ul>
+        </div>
+
+        <div class="store-nav__desktop">
+          <a class="store-nav__link" href="index.html" aria-current="page">Home</a>
+
+          <div class="dropdown">
+            <button class="store-nav__link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Pages
+              <img class="store-icon" src="assets/icons/chevron-down.svg" width="12" height="12" alt="">
+            </button>
+
+            <ul class="dropdown-menu store-dropdown">
+              <li><button class="dropdown-item" type="button" data-shop-action="order-tracking">Order Tracking</button></li>
+              <li><button class="dropdown-item" type="button" data-shop-action="recently-viewed">Recently Viewed</button></li>
+              <li><button class="dropdown-item" type="button" data-shop-action="blog">Blog</button></li>
+            </ul>
+          </div>
+
+          <div class="dropdown">
+            <button class="store-nav__link" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Products
+              <img class="store-icon" src="assets/icons/chevron-down.svg" width="12" height="12" alt="">
+            </button>
+
+            <ul class="dropdown-menu store-dropdown">
+              <li><button class="dropdown-item" type="button" data-shop-action="catalog">All Products</button></li>
+              <li><button class="dropdown-item" type="button" data-shop-action="spring-offer">Spring Sale</button></li>
+              <li><button class="dropdown-item" type="button" data-shop-action="best-sellers">Best Sellers</button></li>
+            </ul>
+          </div>
+
+          <a class="store-nav__link" href="tel:+12025550147">Contact</a>
+        </div>
+
+        <button
+          class="store-menu-button"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#store-menu"
+          aria-controls="store-menu"
+          aria-label="Open store menu"
+        >
+          <img class="store-icon" src="assets/icons/menu.svg" width="22" height="22" alt="">
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+  </main>
+
+  <!-- Store menu -->
+  <div class="offcanvas offcanvas-end store-menu" tabindex="-1" id="store-menu" aria-labelledby="store-menu-title">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="store-menu-title">Store menu</h2>
+      <button class="store-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close store menu">
+        <img class="store-icon" src="assets/icons/close.svg" width="20" height="20" alt="">
+      </button>
+    </div>
+
+    <nav class="offcanvas-body store-menu__links" aria-label="Store menu">
+      <a href="index.html">Home</a>
+      <button type="button" data-shop-action="catalog">Products</button>
+      <button type="button" data-shop-action="spring-offer">Spring Sale</button>
+      <button type="button" data-shop-action="sell">Sell on Paw Pantry</button>
+      <button type="button" data-shop-action="order-tracking">Order Tracking</button>
+      <button type="button" data-shop-action="recently-viewed">Recently Viewed</button>
+      <button type="button" data-shop-action="blog">Blog</button>
+      <a href="tel:+12025550147">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Preview dialog for actions awaiting a catalog or backend connection -->
+  <div
+    class="modal fade"
+    id="header-action-dialog"
+    tabindex="-1"
+    aria-labelledby="header-action-title"
+    aria-describedby="header-action-text"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="header-action-title"></h2>
+          <button class="store-close" type="button" data-bs-dismiss="modal" aria-label="Close dialog">
+            <img class="store-icon" src="assets/icons/close.svg" width="20" height="20" alt="">
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="header-action-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
