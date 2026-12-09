@@ -481,7 +481,138 @@
 
 
 
-    
+    <!-- Hand-Picked Foods -->
+    <section class="featured-foods" id="shop-products" aria-labelledby="featured-foods-title">
+      <div class="header-container">
+        <div class="featured-foods__panel">
+          <header class="featured-foods__header">
+            <h2 id="featured-foods-title">Hand-Picked Foods</h2>
+
+            <button
+              class="featured-foods__view-all"
+              type="button"
+              data-featured-view-all
+              aria-controls="featured-product-track"
+              aria-expanded="false"
+            >
+              <span data-featured-view-label>View All</span>
+              <img src="assets/icons/chevron-down.svg" width="14" height="14" alt="">
+            </button>
+          </header>
+
+          <!-- Product Carousel -->
+          <div class="featured-foods__carousel">
+            <div class="featured-foods__track" id="featured-product-track"></div>
+
+            <button
+              class="featured-foods__arrow featured-foods__arrow--prev"
+              type="button"
+              data-featured-slide="-1"
+              aria-label="Previous products"
+              aria-controls="featured-product-track"
+              disabled
+            >
+              <img src="assets/icons/chevron-down.svg" width="15" height="15" alt="">
+            </button>
+
+            <button
+              class="featured-foods__arrow featured-foods__arrow--next"
+              type="button"
+              data-featured-slide="1"
+              aria-label="Next products"
+              aria-controls="featured-product-track"
+              disabled
+            >
+              <img src="assets/icons/chevron-down.svg" width="15" height="15" alt="">
+            </button>
+          </div>
+
+          <p class="featured-foods__empty" data-featured-empty hidden></p>
+          <p class="visually-hidden" role="status" data-featured-status></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Card -->
+    <template id="featured-product-template">
+      <article class="featured-product" data-product-category>
+        <div class="featured-product__media">
+          <button class="featured-product__photo" type="button" data-product-details>
+            <img width="240" height="240" loading="lazy" decoding="async" alt="">
+          </button>
+
+          <span class="featured-product__saving" data-product-saving hidden>
+            Save <strong></strong>
+          </span>
+
+          <button class="featured-product__wishlist" type="button" data-product-wishlist aria-pressed="false">
+            <img src="assets/icons/heart.svg" width="16" height="16" alt="">
+          </button>
+        </div>
+
+        <div class="featured-product__rating" data-rating-row>
+          <span class="featured-product__stars" data-product-rating role="img" aria-label="">
+            <span aria-hidden="true">★★★★★</span>
+          </span>
+          <span data-product-reviews></span>
+        </div>
+
+        <h3 class="featured-product__title">
+          <button type="button" data-product-details></button>
+        </h3>
+
+        <p class="featured-product__price">
+          <strong data-product-price></strong>
+          <del data-product-old-price hidden></del>
+        </p>
+
+        <ul class="featured-product__tags" data-product-tags></ul>
+        <p class="featured-product__availability" data-product-availability></p>
+      </article>
+    </template>
+
+    <!-- Product Details, Wishlist and Cart -->
+    <div
+      class="modal fade"
+      id="featured-shop-dialog"
+      tabindex="-1"
+      aria-labelledby="featured-dialog-title"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="featured-dialog-title"></h2>
+
+            <button class="store-close" type="button" data-bs-dismiss="modal" aria-label="Close dialog">
+              <img src="assets/icons/close.svg" width="20" height="20" alt="">
+            </button>
+          </div>
+
+          <div class="modal-body" data-featured-dialog-body></div>
+        </div>
+      </div>
+    </div>
+
+    <template id="featured-details-template">
+      <div class="featured-details">
+        <img class="featured-details__image" width="180" height="180" alt="">
+
+        <div>
+          <p class="featured-details__description" data-detail-description></p>
+          <p class="featured-details__price" data-detail-price></p>
+          <p class="featured-product__availability" data-detail-availability></p>
+
+          <div class="featured-details__actions">
+            <button class="featured-details__button" type="button" data-detail-add hidden>
+              Add to Cart
+            </button>
+            <a class="featured-details__button" data-detail-contact hidden>Contact Store</a>
+          </div>
+
+          <p class="featured-details__feedback" role="status" data-detail-feedback></p>
+        </div>
+      </div>
+    </template>
   </main>
 
   <!-- Store menu -->
