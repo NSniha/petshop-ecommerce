@@ -252,3 +252,77 @@ if (heroSection && heroCarousel) {
 
   heroSection.addEventListener("click", handleActionClick);
 }
+
+
+
+
+// Pet Category Filters
+
+(() => {
+  const section = document.querySelector(".pet-categories");
+  if (!section) return;
+
+  const buttons = [...section.querySelectorAll("[data-pet-category]")];
+  const status = section.querySelector("[data-category-status]");
+
+  function selectCategory(category, trigger) {
+    const selected = buttons.find((button) => button.dataset.petCategory === category);
+    if (!selected) return false;
+
+    const showAll = category === "all";
+
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button === selected));
+    }
+
+    const catalog = document.querySelector("#shop-products");
+    const products = catalog?.querySelectorAll("[data-product-category]") ?? [];
+    let visibleCount = 0;
+
+    for (const product of products) {
+      const productCategory = product.dataset.productCategory.trim().toLowerCase();
+      const matches = showAll || productCategory === category;
+
+      product.toggleAttribute("data-category-filtered-out", !matches);
+      if (matches) visibleCount += 1;
+    }
+
+    const label = selected.textContent.trim();
+
+    if (products.length === 0) {
+      status.textContent = showAll ? "Showing all categories." : `${label} food selected.`;
+    } else if (visibleCount === 0) {
+      status.textContent = `No ${label.toLowerCase()} food is available right now.`;
+    } else {
+      const noun = visibleCount === 1 ? "product" : "products";
+      status.textContent = showAll
+        ? `Showing all ${visibleCount} ${noun}.`
+        : `Showing ${visibleCount} ${label.toLowerCase()} food ${noun}.`;
+    }
+
+    if (visibleCount > 0) {
+      catalog.scrollIntoView({ block: "start" });
+    } else if (trigger && !section.contains(trigger)) {
+      section.scrollIntoView({ block: "start" });
+    }
+
+    return true;
+  }
+
+  section.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-pet-category]");
+    if (button) selectCategory(button.dataset.petCategory, button);
+  });
+
+  document.addEventListener("petshop:header-action", (event) => {
+    const { action, value, trigger } = event.detail;
+
+    if (action !== "category" && action !== "catalog") return;
+
+    const category = action === "catalog" ? "all" : String(value).trim().toLowerCase();
+
+    if (selectCategory(category, trigger)) {
+      event.preventDefault();
+    }
+  });
+})();
