@@ -891,3 +891,207 @@ body {
     transform: none;
   }
 }
+
+
+
+
+/* Pet Food Categories */
+
+.pet-categories {
+  color: var(--store-ink);
+  scroll-margin-top: 16px;
+}
+
+.pet-categories__card {
+  overflow: hidden;
+  border: 1px solid var(--store-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pet-categories__body {
+  padding: clamp(16px, 2.25vw, 30px);
+}
+
+.pet-categories__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(20px, 2.25vw, 30px);
+}
+
+.pet-categories__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.pet-categories__view-all {
+  display: inline-flex;
+  min-height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pet-categories__view-all img {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.pet-categories__view-all:hover {
+  color: var(--store-focus);
+}
+
+/* Category Grid */
+
+.pet-categories__grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 110px));
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pet-category {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.55vw, 20px);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+}
+
+.pet-category__icon {
+  display: grid;
+  width: min(100%, 110px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #eee9e5;
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.pet-category__icon img {
+  display: block;
+  width: 53%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pet-category__name {
+  font-size: .8rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.pet-category:hover .pet-category__icon {
+  transform: translateY(-3px);
+  border-color: var(--store-amber);
+}
+
+.pet-category[aria-pressed="true"] .pet-category__icon {
+  border-color: var(--store-amber);
+  background: #fff4e4;
+}
+
+.pet-categories :is(.pet-category, .pet-categories__view-all):focus-visible {
+  outline: 2px solid var(--store-focus);
+  outline-offset: 4px;
+}
+
+.pet-categories__status {
+  margin: 14px 0 0;
+  color: var(--store-muted);
+  font-size: .875rem;
+}
+
+.pet-categories__status:empty {
+  margin: 0;
+}
+
+#shop-products [data-category-filtered-out] {
+  display: none !important;
+}
+
+#shop-products {
+  scroll-margin-top: 16px;
+}
+
+/* Community Banner */
+
+.pet-categories__banner {
+  display: grid;
+  min-height: clamp(66px, 6.8vw, 92px);
+  place-items: center;
+  padding: 14px 20px;
+  border-top: 1px solid var(--store-line);
+  background-color: #f2e9e0;
+  background-image:
+    radial-gradient(ellipse at 20% 30%, #b6a08e38 0 1px, transparent 2px),
+    radial-gradient(ellipse at 70% 60%, #d6c2b483 0 1px, transparent 2px),
+    radial-gradient(ellipse at 45% 75%, #fff9 0 2px, transparent 3px);
+  background-size: 19px 23px, 29px 17px, 37px 31px;
+  text-align: center;
+}
+
+.pet-categories__banner p {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.pet-categories__banner strong {
+  font-weight: 650;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 991.98px) {
+  .pet-categories__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pet-categories__grid {
+    gap: 16px 8px;
+  }
+
+  .pet-category__name {
+    font-size: .68rem;
+  }
+
+  .pet-categories__view-all {
+    font-size: .72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-category__icon {
+    transition: none;
+  }
+
+  .pet-category:hover .pet-category__icon {
+    transform: none;
+  }
+}
