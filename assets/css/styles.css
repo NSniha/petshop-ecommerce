@@ -24,8 +24,7 @@ body {
 .store-header :is(button, a, input):focus-visible,
 .store-menu :is(a, button):focus-visible,
 .store-close:focus-visible {
-  outline: 2px solid var(--store-focus);
-  outline-offset: 2px;
+  outline: none;
 }
 
 .header-container {
