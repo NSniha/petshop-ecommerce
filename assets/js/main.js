@@ -326,3 +326,541 @@ if (heroSection && heroCarousel) {
     }
   });
 })();
+
+
+
+
+// Hand-Picked Foods
+
+(() => {
+  const section = document.querySelector("#shop-products");
+  if (!section) return;
+
+  // Product Data
+  const products = [
+    {
+      id: "nekko-kitten",
+      name: "Nekko Kitten Tuna Pouch",
+      category: "cat",
+      image: "nekko-kitten.webp",
+      price: 35900,
+      rating: 4,
+      reviews: 5,
+      stock: 12,
+      tags: ["Free Shipping", "Free Gift"],
+      description: "Tuna wet food in a single-serve pouch for kittens.",
+    },
+    {
+      id: "meo-delite",
+      name: "Me-O Delite Chicken Wet Food",
+      category: "cat",
+      image: "me-o-delite.webp",
+      price: 57900,
+      oldPrice: 61900,
+      rating: 5,
+      reviews: 152,
+      stock: 8,
+      tags: ["Free Shipping"],
+      description: "Chicken wet food in an easy-to-serve pouch for cats.",
+    },
+    {
+      id: "drools-kitten",
+      name: "Drools Kitten Chicken Formula (400g)",
+      category: "cat",
+      image: "drools-kitten.webp",
+      price: 172900,
+      oldPrice: 211900,
+      rating: 4.5,
+      reviews: 8,
+      stock: 0,
+      tags: ["Free Shipping"],
+      description: "A 400g bag of chicken-flavored dry kitten food.",
+    },
+    {
+      id: "spectrum-starter",
+      name: "Spectrum Starter Dry Food",
+      category: "dog",
+      image: "spectrum-starter.webp",
+      price: 97900,
+      maxPrice: 125900,
+      availability: "preorder",
+      tags: ["$2.98 Shipping"],
+      description: "Starter dry food for dogs. Contact the store for available sizes and pre-order dates.",
+    },
+    {
+      id: "pedigree-beef",
+      name: "Pedigree Beef Dry Dog Food (500g)",
+      category: "dog",
+      image: "pedigree-beef.webp",
+      price: 900,
+      oldPrice: 1200,
+      rating: 5,
+      reviews: 9,
+      availability: "contact",
+      tags: ["$3.98 Shipping"],
+      description: "A 500g bag of beef-flavored dry dog food. Ask the store about availability.",
+    },
+    {
+      id: "parrot-seed",
+      name: "Daily Parrot Seed Mix (500g)",
+      category: "parrot",
+      image: "parrot-seed.webp",
+      price: 1590,
+      rating: 4,
+      reviews: 12,
+      stock: 6,
+      tags: ["Free Shipping"],
+      description: "A blend of seeds and grains for pet parrots.",
+    },
+    {
+      id: "fish-flakes",
+      name: "Tropical Fish Flakes (100g)",
+      category: "fish",
+      image: "fish-flakes.webp",
+      price: 850,
+      rating: 4.5,
+      reviews: 14,
+      stock: 10,
+      tags: ["Free Shipping"],
+      description: "Flake food for tropical aquarium fish.",
+    },
+  ];
+
+  const track = section.querySelector("#featured-product-track");
+  const viewAll = section.querySelector("[data-featured-view-all]");
+  const viewLabel = section.querySelector("[data-featured-view-label]");
+  const emptyMessage = section.querySelector("[data-featured-empty]");
+  const status = section.querySelector("[data-featured-status]");
+  const arrows = [...section.querySelectorAll("[data-featured-slide]")];
+  const cardTemplate = document.querySelector("#featured-product-template");
+  const detailsTemplate = document.querySelector("#featured-details-template");
+  const dialog = document.querySelector("#featured-shop-dialog");
+  const dialogTitle = dialog.querySelector("#featured-dialog-title");
+  const dialogBody = dialog.querySelector("[data-featured-dialog-body]");
+  const modal = bootstrap.Modal.getOrCreateInstance(dialog);
+
+  const productsById = new Map(products.map((product) => [product.id, product]));
+  const cards = new Map();
+  const currency = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+
+  let searchQuery = "";
+  let lastDialogTrigger = null;
+
+  // Wishlist and Cart Storage
+  function readStorage(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Keep the current session usable when storage is unavailable.
+    }
+  }
+
+  const savedWishlist = readStorage("paw-pantry.wishlist", []);
+  const savedCart = readStorage("paw-pantry.cart", {});
+
+  const wishlist = new Set(
+    Array.isArray(savedWishlist)
+      ? savedWishlist.filter((id) => productsById.has(id))
+      : []
+  );
+
+  const cart = new Map();
+
+  for (const product of products) {
+    const quantity = savedCart?.[product.id];
+
+    if (product.stock > 0 && Number.isInteger(quantity) && quantity > 0) {
+      cart.set(product.id, Math.min(quantity, product.stock));
+    }
+  }
+
+  const money = (cents) => currency.format(cents / 100);
+  const imagePath = (product) => `assets/images/products/${product.image}`;
+
+  function productPrice(product) {
+    return product.maxPrice
+      ? `${money(product.price)} – ${money(product.maxPrice)}`
+      : money(product.price);
+  }
+
+  function setAvailability(element, product) {
+    const states = {
+      available: "In stock",
+      "sold-out": "Out of stock",
+      preorder: "Pre-order",
+      contact: "Contact",
+    };
+
+    const state = product.availability ?? (product.stock > 0 ? "available" : "sold-out");
+
+    element.dataset.stock = state;
+    element.textContent = states[state];
+  }
+
+  function updateWishlistButton(product, button) {
+    const isSaved = wishlist.has(product.id);
+
+    button.setAttribute("aria-pressed", String(isSaved));
+    button.setAttribute("aria-label", `Wishlist for ${product.name}`);
+  }
+
+  function updateCartCount() {
+    const count = [...cart.values()].reduce((total, quantity) => total + quantity, 0);
+    const badge = document.querySelector("#cart-count");
+
+    if (badge) {
+      badge.textContent = String(count);
+      badge.closest("button")?.setAttribute(
+        "aria-label",
+        `Cart, ${count} ${count === 1 ? "item" : "items"}`
+      );
+    }
+  }
+
+  function setCartQuantity(product, quantity) {
+    const stock = product.stock ?? 0;
+    const nextQuantity = Math.max(0, Math.min(quantity, stock));
+
+    if (nextQuantity > 0) {
+      cart.set(product.id, nextQuantity);
+    } else {
+      cart.delete(product.id);
+    }
+
+    writeStorage("paw-pantry.cart", Object.fromEntries(cart));
+    updateCartCount();
+  }
+
+  // Product Cards
+  for (const product of products) {
+    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+
+    card.dataset.productId = product.id;
+    card.dataset.productCategory = product.category;
+
+    const image = card.querySelector(".featured-product__photo img");
+    image.src = imagePath(product);
+
+    card.querySelector(".featured-product__photo").setAttribute("aria-label", `View ${product.name}`);
+    card.querySelector(".featured-product__title button").textContent = product.name;
+    card.querySelector("[data-product-price]").textContent = productPrice(product);
+
+    if (product.oldPrice > product.price) {
+      const oldPrice = card.querySelector("[data-product-old-price]");
+      const saving = card.querySelector("[data-product-saving]");
+
+      oldPrice.textContent = money(product.oldPrice);
+      oldPrice.hidden = false;
+      saving.querySelector("strong").textContent = money(product.oldPrice - product.price);
+      saving.hidden = false;
+      card.querySelector(".featured-product__price").classList.add("is-discounted");
+    }
+
+    if (product.rating) {
+      const rating = card.querySelector("[data-product-rating]");
+
+      rating.style.setProperty("--rating-fill", `${product.rating * 20}%`);
+      rating.setAttribute("aria-label", `${product.rating} out of 5 stars`);
+      card.querySelector("[data-product-reviews]").textContent = `(${product.reviews})`;
+    } else {
+      card.querySelector("[data-rating-row]").hidden = true;
+    }
+
+    const tags = card.querySelector("[data-product-tags]");
+
+    for (const text of product.tags) {
+      const tag = document.createElement("li");
+      tag.textContent = text;
+
+      if (text === "Free Shipping") tag.dataset.tone = "green";
+      if (text === "Free Gift") tag.dataset.tone = "red";
+
+      tags.append(tag);
+    }
+
+    setAvailability(card.querySelector("[data-product-availability]"), product);
+    updateWishlistButton(product, card.querySelector("[data-product-wishlist]"));
+
+    cards.set(product.id, card);
+    track.append(card);
+  }
+
+  // Carousel and Filters
+  function visibleCards() {
+    return [...cards.values()].filter((card) =>
+      !card.hidden && !card.hasAttribute("data-category-filtered-out")
+    );
+  }
+
+  function updateNavigation() {
+    const expanded = track.classList.contains("is-expanded");
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+
+    for (const arrow of arrows) {
+      arrow.hidden = expanded || maxScroll < 2;
+    }
+
+    arrows[0].disabled = track.scrollLeft <= 1;
+    arrows[1].disabled = track.scrollLeft >= maxScroll - 1;
+  }
+
+  function updateResults() {
+    const hasResults = visibleCards().length > 0;
+
+    emptyMessage.hidden = hasResults;
+    emptyMessage.textContent = searchQuery
+      ? `No products found for “${searchQuery}”.`
+      : "No hand-picked products in this category.";
+
+    updateNavigation();
+  }
+
+  function filterBySearch(value = "") {
+    searchQuery = String(value).trim();
+    const normalizedQuery = searchQuery.toLowerCase();
+
+    for (const product of products) {
+      const searchableText = `${product.name} ${product.category} ${product.description}`.toLowerCase();
+      cards.get(product.id).hidden = !searchableText.includes(normalizedQuery);
+    }
+
+    track.scrollLeft = 0;
+    updateResults();
+  }
+
+  for (const arrow of arrows) {
+    arrow.addEventListener("click", () => {
+      const firstCard = visibleCards()[0];
+      if (!firstCard) return;
+
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+      const step = firstCard.getBoundingClientRect().width + gap;
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      track.scrollBy({
+        left: step * Number(arrow.dataset.featuredSlide),
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+    });
+  }
+
+  track.addEventListener("scroll", updateNavigation, { passive: true });
+  new ResizeObserver(updateNavigation).observe(track);
+
+  new MutationObserver(() => {
+    track.scrollLeft = 0;
+    updateResults();
+  }).observe(track, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-category-filtered-out"],
+  });
+
+  viewAll.addEventListener("click", () => {
+    const expanded = track.classList.toggle("is-expanded");
+
+    viewAll.setAttribute("aria-expanded", String(expanded));
+    viewLabel.textContent = expanded ? "Show Less" : "View All";
+
+    if (expanded) {
+      filterBySearch();
+      document.querySelector('.pet-categories [data-pet-category="all"]')?.click();
+    }
+
+    track.scrollLeft = 0;
+    updateResults();
+  });
+
+  document.querySelector(".pet-categories")?.addEventListener("click", (event) => {
+    if (event.target.closest("[data-pet-category]")) filterBySearch();
+  });
+
+  // Product Details
+  function showDialog(title, content, trigger) {
+    dialogTitle.textContent = title;
+    dialogBody.replaceChildren(content);
+
+    if (!dialog.classList.contains("show")) {
+      lastDialogTrigger = trigger;
+      modal.show();
+    }
+  }
+
+  dialog.addEventListener("hidden.bs.modal", () => {
+    lastDialogTrigger?.focus();
+  });
+
+  function showProduct(product, trigger) {
+    const details = detailsTemplate.content.firstElementChild.cloneNode(true);
+    const image = details.querySelector("img");
+    const addButton = details.querySelector("[data-detail-add]");
+    const contact = details.querySelector("[data-detail-contact]");
+    const feedback = details.querySelector("[data-detail-feedback]");
+
+    image.src = imagePath(product);
+    image.alt = product.name;
+    details.querySelector("[data-detail-description]").textContent = product.description;
+    details.querySelector("[data-detail-price]").textContent = productPrice(product);
+    setAvailability(details.querySelector("[data-detail-availability]"), product);
+
+    if (product.stock > 0) {
+      addButton.hidden = false;
+      addButton.disabled = (cart.get(product.id) ?? 0) >= product.stock;
+
+      if (addButton.disabled) feedback.textContent = "All available stock is already in your cart.";
+
+      addButton.addEventListener("click", () => {
+        const quantity = cart.get(product.id) ?? 0;
+        if (quantity >= product.stock) return;
+
+        setCartQuantity(product, quantity + 1);
+        addButton.disabled = quantity + 1 >= product.stock;
+        feedback.textContent = `${product.name} added to your cart.`;
+      });
+    }
+
+    if (product.availability === "contact" || product.availability === "preorder") {
+      const hotline = document.querySelector(".store-hotline[href^='tel:']");
+
+      if (hotline) {
+        contact.href = hotline.href;
+        contact.hidden = false;
+      }
+    }
+
+    showDialog(product.name, details, trigger);
+  }
+
+  track.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-product-details], [data-product-wishlist]");
+    if (!button) return;
+
+    const card = button.closest("[data-product-id]");
+    const product = productsById.get(card.dataset.productId);
+
+    if (button.hasAttribute("data-product-details")) {
+      showProduct(product, button);
+      return;
+    }
+
+    if (wishlist.has(product.id)) {
+      wishlist.delete(product.id);
+      status.textContent = `${product.name} removed from your wishlist.`;
+    } else {
+      wishlist.add(product.id);
+      status.textContent = `${product.name} added to your wishlist.`;
+    }
+
+    writeStorage("paw-pantry.wishlist", [...wishlist]);
+    updateWishlistButton(product, button);
+  });
+
+  // Wishlist and Cart Dialogs
+  function showShoppingList(type, trigger) {
+    const isCart = type === "cart";
+    const ids = isCart ? [...cart.keys()] : [...wishlist];
+    const content = document.createDocumentFragment();
+    const title = isCart ? "Shopping Cart" : "Wishlist";
+
+    if (ids.length === 0) {
+      const message = document.createElement("p");
+      message.className = "mb-0";
+      message.textContent = `Your ${isCart ? "cart" : "wishlist"} is empty.`;
+      content.append(message);
+      showDialog(title, content, trigger);
+      return;
+    }
+
+    const list = document.createElement("ul");
+    list.className = "featured-dialog-list";
+    let subtotal = 0;
+
+    for (const id of ids) {
+      const product = productsById.get(id);
+      const item = document.createElement("li");
+      const label = document.createElement("span");
+      const action = document.createElement("button");
+
+      action.type = "button";
+      action.className = "btn btn-sm btn-outline-secondary";
+
+      if (isCart) {
+        const quantity = cart.get(id);
+        subtotal += quantity * product.price;
+        label.textContent = `${product.name} × ${quantity} · ${money(quantity * product.price)}`;
+        action.textContent = quantity > 1 ? "Remove One" : "Remove";
+
+        action.addEventListener("click", () => {
+          setCartQuantity(product, quantity - 1);
+          refreshShoppingList(type);
+        });
+      } else {
+        label.textContent = `${product.name} · ${productPrice(product)}`;
+        action.textContent = "Remove";
+
+        action.addEventListener("click", () => {
+          wishlist.delete(id);
+          writeStorage("paw-pantry.wishlist", [...wishlist]);
+          updateWishlistButton(product, cards.get(id).querySelector("[data-product-wishlist]"));
+          refreshShoppingList(type);
+        });
+      }
+
+      action.setAttribute("aria-label", `${action.textContent} ${product.name}`);
+      item.append(label, action);
+      list.append(item);
+    }
+
+    content.append(list);
+
+    if (isCart) {
+      const total = document.createElement("p");
+      total.className = "mt-3 mb-0 fw-semibold";
+      total.textContent = `Subtotal: ${money(subtotal)}`;
+      content.append(total);
+    }
+
+    showDialog(title, content, trigger);
+  }
+
+  function refreshShoppingList(type) {
+    showShoppingList(type);
+    const focusTarget = dialogBody.querySelector("button") ?? dialog.querySelector("[data-bs-dismiss]");
+    focusTarget.focus();
+  }
+
+  document.addEventListener("petshop:header-action", (event) => {
+    const { action, value, trigger } = event.detail;
+
+    if (action === "wishlist" || action === "cart") {
+      event.preventDefault();
+      showShoppingList(action, trigger);
+    }
+
+    if (action === "search") {
+      event.preventDefault();
+      document.querySelector('.pet-categories [data-pet-category="all"]')?.click();
+      filterBySearch(value);
+      status.textContent = `${visibleCards().length} products found.`;
+      section.scrollIntoView({ block: "start" });
+    }
+
+    if (action === "category" || action === "catalog") {
+      filterBySearch();
+    }
+  });
+
+  updateCartCount();
+  updateResults();
+})();
