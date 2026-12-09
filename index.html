@@ -243,7 +243,140 @@
   </header>
 
   <main id="main-content">
+    <!-- Hero Section -->
+    <section class="shop-hero" aria-labelledby="shop-hero-title">
+    <h1 class="visually-hidden" id="shop-hero-title">Paw Pantry pet food and supplies</h1>
 
+    <div class="header-container shop-hero__layout">
+        <div class="shop-hero__main">
+        <!-- Featured Offers Carousel -->
+        <div
+            class="carousel carousel-fade shop-hero__carousel"
+            id="shop-hero-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured pet food offers"
+        >
+            <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="shop-hero__slide">
+                <div class="shop-hero__copy">
+                    <h2 class="shop-hero__heading">
+                    <span>Everyday nutrition</span>
+                    Good food.<br>Happy pets.
+                    </h2>
+                    <button class="shop-hero__button" type="button" data-shop-action="catalog">
+                    Discover Now
+                    </button>
+                </div>
+
+                <img
+                    class="shop-hero__product"
+                    src="assets/images/hero/hero-food-packs.png"
+                    alt="Assortment of pet food packs"
+                    width="520"
+                    height="400"
+                    fetchpriority="high"
+                >
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="shop-hero__slide shop-hero__slide--spring">
+                <div class="shop-hero__copy">
+                    <h2 class="shop-hero__heading">
+                    <span>Spring favorites</span>
+                    A fresh pick<br>for their bowl.
+                    </h2>
+                    <button class="shop-hero__button" type="button" data-shop-action="spring-offer">
+                    Shop the Offer
+                    </button>
+                </div>
+
+                <img
+                    class="shop-hero__product"
+                    src="assets/images/hero/hero-spring-packs.png"
+                    alt="Pet food packs from the spring collection"
+                    width="520"
+                    height="400"
+                    decoding="async"
+                >
+                </div>
+            </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <div class="shop-hero__controls">
+            <button
+                class="shop-hero__arrow shop-hero__arrow--prev"
+                type="button"
+                data-bs-target="#shop-hero-carousel"
+                data-bs-slide="prev"
+                aria-label="Previous slide"
+            >
+                <img src="assets/icons/chevron-down.svg" width="13" height="13" alt="">
+            </button>
+
+            <span class="shop-hero__count" data-hero-count aria-live="polite">1 / 2</span>
+
+            <button
+                class="shop-hero__arrow shop-hero__arrow--next"
+                type="button"
+                data-bs-target="#shop-hero-carousel"
+                data-bs-slide="next"
+                aria-label="Next slide"
+            >
+                <img src="assets/icons/chevron-down.svg" width="13" height="13" alt="">
+            </button>
+            </div>
+        </div>
+
+        <!-- Brand Partners -->
+        <section class="shop-sponsors" aria-labelledby="shop-sponsors-title">
+            <h2 class="shop-sponsors__title" id="shop-sponsors-title">Our Brand Partners</h2>
+
+            <ul class="shop-sponsors__logos">
+            <li><img src="assets/images/brand/sponsors/mighty-hunter.svg" width="124" height="70" alt="Mighty Hunter"></li>
+            <li><img src="assets/images/brand/sponsors/woof-woof.svg" width="124" height="70" alt="Woof Woof"></li>
+            <li><img src="assets/images/brand/sponsors/sunset-blue.svg" width="124" height="70" alt="Sunset N' the Blue"></li>
+            <li><img src="assets/images/brand/sponsors/well-whale.svg" width="124" height="70" alt="Well Whale"></li>
+            <li><img src="assets/images/brand/sponsors/greater-flamingo.svg" width="124" height="70" alt="The Greater Flamingo"></li>
+            </ul>
+        </section>
+        </div>
+
+        <!-- Side Promotions -->
+        <div class="shop-hero__promos">
+        <article class="shop-promo shop-promo--food">
+            <div class="shop-promo__copy">
+            <p class="shop-promo__label">Pantry Pick</p>
+            <h2 class="shop-promo__title">Everyday dry dog food</h2>
+            <button class="shop-hero__button shop-promo__button" type="button" data-shop-action="category" data-value="Dog">
+                Shop Now
+            </button>
+            </div>
+
+            <img
+            class="shop-promo__pack"
+            src="assets/images/hero/promo-dog-food.png"
+            width="180"
+            height="225"
+            alt="Bag of dry dog food"
+            >
+        </article>
+
+        <article class="shop-promo shop-promo--dog">
+            <div class="shop-promo__copy shop-promo__copy--dog">
+            <p class="shop-promo__label">Paw Pantry</p>
+            <h2 class="shop-promo__title">Dinner for dogs</h2>
+            <button class="shop-hero__button shop-promo__button" type="button" data-shop-action="category" data-value="Dog">
+                Browse Food
+            </button>
+            </div>
+        </article>
+        </div>
+    </div>
+    </section>
   </main>
 
   <!-- Store menu -->

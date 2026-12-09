@@ -220,3 +220,35 @@ searchForm.addEventListener("submit", (event) => {
 searchInput.addEventListener("input", () => {
   searchInput.setCustomValidity("");
 });
+
+
+
+// Hero Carousel and Promotion Actions 
+
+const heroSection = document.querySelector(".shop-hero");
+const heroCarousel = document.querySelector("#shop-hero-carousel");
+
+if (heroSection && heroCarousel) {
+  const slides = Array.from(heroCarousel.querySelectorAll(".carousel-item"));
+  const slideCount = heroCarousel.querySelector("[data-hero-count]");
+
+  function updateHeroSlideCount(index) {
+    slideCount.textContent = `${index + 1} / ${slides.length}`;
+  }
+
+  const activeSlide = heroCarousel.querySelector(".carousel-item.active");
+  updateHeroSlideCount(Math.max(0, slides.indexOf(activeSlide)));
+
+  bootstrap.Carousel.getOrCreateInstance(heroCarousel, {
+    interval: false,
+    ride: false,
+    touch: true,
+    wrap: true,
+  });
+
+  heroCarousel.addEventListener("slid.bs.carousel", (event) => {
+    updateHeroSlideCount(event.to);
+  });
+
+  heroSection.addEventListener("click", handleActionClick);
+}
