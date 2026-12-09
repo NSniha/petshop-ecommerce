@@ -1095,3 +1095,491 @@ body {
     transform: none;
   }
 }
+
+
+
+
+/* Hand-Picked Foods */
+
+.featured-foods {
+  padding-block: clamp(18px, 2.4vw, 32px);
+  color: var(--store-ink);
+  scroll-margin-top: 16px;
+}
+
+.featured-foods [hidden],
+#featured-shop-dialog [hidden] {
+  display: none !important;
+}
+
+.featured-foods__panel {
+  min-height: clamp(465px, 46vw, 620px);
+  padding: clamp(16px, 2.2vw, 30px);
+  border: 1px solid var(--store-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.featured-foods__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(16px, 2.5vw, 34px);
+}
+
+.featured-foods__header h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.featured-foods__view-all {
+  display: inline-flex;
+  min-height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: .78rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.featured-foods__view-all:hover {
+  color: var(--store-focus);
+}
+
+.featured-foods__view-all img {
+  transform: rotate(-90deg);
+}
+
+/* Product Carousel */
+
+.featured-foods__carousel {
+  position: relative;
+}
+
+.featured-foods__track {
+  --featured-columns: 5;
+  --featured-gap: 12px;
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - var(--featured-gap) * (var(--featured-columns) - 1)) / var(--featured-columns)
+  );
+  gap: var(--featured-gap);
+  padding: 4px 2px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--store-line) transparent;
+}
+
+.featured-foods__track.is-expanded {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(var(--featured-columns), minmax(0, 1fr));
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+.featured-foods__arrow {
+  position: absolute;
+  z-index: 2;
+  top: clamp(100px, 15vw, 198px);
+  display: grid;
+  width: 38px;
+  height: 60px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--store-line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.featured-foods__arrow--prev {
+  inset-inline-start: -22px;
+}
+
+.featured-foods__arrow--next {
+  inset-inline-end: -22px;
+}
+
+.featured-foods__arrow--prev img {
+  transform: rotate(90deg);
+}
+
+.featured-foods__arrow--next img {
+  transform: rotate(-90deg);
+}
+
+.featured-foods__arrow:disabled {
+  opacity: .35;
+}
+
+.featured-foods__arrow:not(:disabled):hover {
+  border-color: var(--store-amber);
+  background: var(--store-sand);
+}
+
+/* Product Card */
+
+.featured-product {
+  min-width: 0;
+  padding: 6px clamp(8px, 1.15vw, 16px) 16px;
+  border-radius: 10px;
+  scroll-snap-align: start;
+}
+
+.featured-product__media {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.featured-product__photo {
+  display: grid;
+  width: 100%;
+  height: clamp(145px, 16.4vw, 220px);
+  place-items: center;
+  padding: 22px 10px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.featured-product__photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  transition: transform 180ms ease;
+}
+
+.featured-product__photo:hover img {
+  transform: scale(1.04);
+}
+
+.featured-product__wishlist {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: #f1efed;
+}
+
+.featured-product__wishlist[aria-pressed="true"] {
+  border-color: var(--store-amber);
+  background: var(--store-amber);
+}
+
+.featured-product__saving {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--store-amber);
+  color: var(--store-ink);
+  font-size: .62rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.featured-product__saving strong {
+  display: block;
+  font-size: .76rem;
+}
+
+.featured-product__rating {
+  display: flex;
+  min-height: 18px;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  color: var(--store-muted);
+  font-size: .68rem;
+}
+
+.featured-product__stars {
+  position: relative;
+  display: inline-block;
+  color: #bdb5ad;
+  font-size: .92rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.featured-product__stars::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rating-fill, 0%);
+  overflow: hidden;
+  color: #c47a12;
+  content: "★★★★★";
+}
+
+.featured-product__title {
+  margin: 0 0 10px;
+  font-size: .875rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.featured-product__title button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.featured-product__title button:hover {
+  text-decoration: underline;
+}
+
+.featured-product__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+  margin: 0 0 12px;
+  font-size: clamp(.94rem, 1.45vw, 1.2rem);
+  line-height: 1.25;
+}
+
+.featured-product__price.is-discounted strong {
+  color: #98530d;
+}
+
+.featured-product__price del {
+  color: var(--store-muted);
+  font-size: .75rem;
+}
+
+.featured-product__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 7px;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-product__tags li {
+  padding: 3px 6px;
+  border: 1px solid var(--store-line);
+  border-radius: 5px;
+  color: var(--store-muted);
+  font-size: .62rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.featured-product__tags li[data-tone="green"] {
+  color: #236537;
+}
+
+.featured-product__tags li[data-tone="red"] {
+  color: #9b3c32;
+}
+
+.featured-product__availability {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--store-muted);
+  font-size: .75rem;
+}
+
+.featured-product__availability[data-stock="available"]::before,
+.featured-product__availability[data-stock="sold-out"]::before {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #278044;
+  content: "";
+}
+
+.featured-product__availability[data-stock="sold-out"]::before {
+  background: #be483e;
+}
+
+.featured-foods__empty {
+  margin: 0;
+  padding: 36px 10px;
+  color: var(--store-muted);
+  text-align: center;
+}
+
+/* Product Details and Shopping Dialogs */
+
+.featured-details {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.featured-details__image {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.featured-details__description {
+  margin-bottom: 8px;
+  color: var(--store-muted);
+  font-size: .9rem;
+}
+
+.featured-details__price {
+  margin-bottom: 6px;
+  font-weight: 750;
+}
+
+.featured-details__actions {
+  margin-top: 14px;
+}
+
+.featured-details__button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--store-amber);
+  color: var(--store-ink);
+  font-size: .86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.featured-details__button:disabled {
+  opacity: .6;
+}
+
+.featured-details__feedback {
+  margin: 8px 0 0;
+  color: var(--store-muted);
+  font-size: .8rem;
+}
+
+.featured-details__feedback:empty {
+  margin: 0;
+}
+
+.featured-dialog-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-dialog-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--store-line);
+}
+
+.featured-dialog-list span {
+  min-width: 0;
+  font-size: .85rem;
+}
+
+.featured-dialog-list button {
+  flex-shrink: 0;
+}
+
+.featured-foods button:focus-visible,
+#featured-shop-dialog :is(button, a):focus-visible {
+  outline: 2px solid var(--store-focus);
+  outline-offset: 2px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1099.98px) {
+  .featured-foods__track {
+    --featured-columns: 4;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .featured-foods__track {
+    --featured-columns: 3;
+  }
+
+  .featured-foods__arrow--prev {
+    inset-inline-start: -12px;
+  }
+
+  .featured-foods__arrow--next {
+    inset-inline-end: -12px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .featured-foods__panel {
+    min-height: 0;
+  }
+
+  .featured-foods__track {
+    --featured-columns: 2;
+    --featured-gap: 8px;
+  }
+
+  .featured-foods__arrow {
+    position: static;
+    display: inline-grid;
+    width: 44px;
+    height: 44px;
+    margin: 4px 4px 0 0;
+  }
+
+  .featured-product__wishlist {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .featured-details {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-details__image {
+    height: 135px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-product__photo img {
+    transition: none;
+  }
+
+  .featured-product__photo:hover img {
+    transform: none;
+  }
+}
