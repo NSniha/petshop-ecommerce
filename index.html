@@ -643,6 +643,89 @@
         </ul>
       </div>
     </section>
+
+
+    
+    <!-- Flash Sale -->
+    <section class="flash-sale" aria-labelledby="flash-sale-title">
+      <div class="header-container">
+        <div class="flash-sale__layout">
+          <aside class="flash-sale__sidebar">
+            <h2 class="flash-sale__title" id="flash-sale-title">
+              <img src="assets/icons/bolt.svg" width="22" height="26" alt="">
+              Flash Sale
+            </h2>
+
+            <div class="flash-sale__filters" role="group" aria-label="Filter flash sale products">
+              <button type="button" data-flash-filter="discount" aria-pressed="false" aria-controls="flash-sale-products">
+                40% Offer
+              </button>
+              <button type="button" data-flash-filter="christmas" aria-pressed="false" aria-controls="flash-sale-products">
+                Christmas Offer
+              </button>
+              <button type="button" data-flash-filter="featured" aria-pressed="true" aria-controls="flash-sale-products">
+                Hand Picked
+              </button>
+              <button type="button" data-flash-filter="best" aria-pressed="false" aria-controls="flash-sale-products">
+                Best Sellers
+              </button>
+              <button type="button" data-flash-filter="recent" aria-pressed="false" aria-controls="flash-sale-products">
+                Recently Added
+              </button>
+            </div>
+
+            <img
+              class="flash-sale__dog"
+              src="assets/images/promotions/flash-sale-dog.webp"
+              width="240"
+              height="300"
+              alt=""
+              loading="lazy"
+            >
+          </aside>
+
+          <!-- Sale Products -->
+          <div class="flash-sale__catalog">
+            <div class="flash-sale__products" id="flash-sale-products"></div>
+            <p class="flash-sale__empty" data-flash-empty hidden>No products in this offer right now.</p>
+            <p class="visually-hidden" role="status" data-flash-status></p>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="flash-newsletter">
+            <div class="flash-newsletter__copy">
+              <h3 id="flash-newsletter-title">Newsletter</h3>
+              <p>40% offer on the way</p>
+            </div>
+
+            <form
+              class="flash-newsletter__form"
+              id="flash-newsletter-form"
+              aria-labelledby="flash-newsletter-title"
+              data-endpoint=""
+            >
+              <label class="visually-hidden" for="flash-newsletter-email">Email address</label>
+
+              <div class="flash-newsletter__field">
+                <img src="assets/icons/mail.svg" width="16" height="16" alt="">
+                <input
+                  id="flash-newsletter-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Enter your email address"
+                  maxlength="254"
+                  required
+                >
+                <button type="submit">Subscribe</button>
+              </div>
+
+              <p class="flash-newsletter__status" data-newsletter-status role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Store menu -->
