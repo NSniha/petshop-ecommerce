@@ -1597,7 +1597,7 @@ body {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  gap: 12px;
+  gap: 4px;
   min-height: 80px;
   margin: 0;
   padding: 14px clamp(14px, 2.1vw, 30px);
@@ -1611,7 +1611,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 6px;
   font-size: clamp(.69rem, 1.02vw, .84rem);
   font-weight: 650;
   line-height: 1.3;
