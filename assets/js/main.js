@@ -864,3 +864,226 @@ if (heroSection && heroCarousel) {
   updateCartCount();
   updateResults();
 })();
+
+
+
+// Add before `const track` in the existing Hand-Picked Foods block in main.js.
+
+const flashSaleProducts = [
+  {
+    id: "flash-focus-puppy",
+    name: "Focus Puppy Dry Food (2kg)",
+    category: "dog",
+    image: "flash-focus-puppy.webp",
+    price: 35900,
+    rating: 4,
+    reviews: 5,
+    stock: 12,
+    tags: ["Free Shipping", "Free Gift"],
+    description: "Dry puppy food in a 2kg bag.",
+  },
+  {
+    id: "flash-pedigree-adult",
+    name: "Pedigree Adult Chicken Dry Food",
+    category: "dog",
+    image: "flash-pedigree-adult.webp",
+    price: 57900,
+    oldPrice: 67900,
+    rating: 5,
+    reviews: 152,
+    stock: 8,
+    tags: ["Free Shipping"],
+    description: "Chicken-flavored dry food for adult dogs.",
+  },
+  {
+    id: "flash-chicken-can",
+    name: "Chicken Wet Dog Food (400g)",
+    category: "dog",
+    image: "flash-chicken-can.webp",
+    price: 172900,
+    oldPrice: 211900,
+    stock: 6,
+    tags: ["Free Shipping"],
+    description: "Chicken wet dog food in a 400g can.",
+  },
+  {
+    id: "flash-puppy-rice",
+    name: "Chicken & Rice Puppy Food",
+    category: "dog",
+    image: "flash-puppy-rice.webp",
+    price: 97900,
+    maxPrice: 125900,
+    availability: "preorder",
+    tags: ["$2.98 Shipping"],
+    description: "Contact the store for pre-order dates and available pack sizes.",
+  },
+  {
+    id: "flash-focus-starter",
+    name: "Focus Puppy Dry Food (Starter Pack)",
+    category: "dog",
+    image: "flash-focus-puppy.webp",
+    price: 1500,
+    oldPrice: 2500,
+    rating: 4.5,
+    reviews: 18,
+    stock: 7,
+    tags: ["Free Shipping"],
+    description: "A smaller starter pack of Focus Puppy Dry Food.",
+  },
+];
+
+products.push(...flashSaleProducts);
+
+
+
+// Add before the final `updateCartCount();` in that same Hand-Picked Foods block.
+
+const flashSection = document.querySelector(".flash-sale");
+
+if (flashSection) {
+  const flashGrid = flashSection.querySelector("#flash-sale-products");
+  const flashFilters = [...flashSection.querySelectorAll("[data-flash-filter]")];
+  const flashEmpty = flashSection.querySelector("[data-flash-empty]");
+  const flashStatus = flashSection.querySelector("[data-flash-status]");
+
+  const flashGroups = {
+    discount: flashSaleProducts.filter((product) =>
+      product.oldPrice > product.price &&
+      (product.oldPrice - product.price) * 100 >= product.oldPrice * 40
+    ),
+    christmas: [
+      flashSaleProducts[1],
+      flashSaleProducts[2],
+      flashSaleProducts[4],
+    ],
+    featured: flashSaleProducts.slice(0, 4),
+    best: [...flashSaleProducts]
+      .sort((first, second) => (second.reviews ?? 0) - (first.reviews ?? 0))
+      .slice(0, 4),
+    recent: [...flashSaleProducts].reverse().slice(0, 4),
+  };
+
+  function renderFlashSale(filter, announce = false) {
+    const saleProducts = flashGroups[filter];
+    const fragment = document.createDocumentFragment();
+
+    for (const product of saleProducts) {
+      const card = cards.get(product.id).cloneNode(true);
+
+      card.hidden = false;
+      card.removeAttribute("data-category-filtered-out");
+      updateWishlistButton(product, card.querySelector("[data-product-wishlist]"));
+      fragment.append(card);
+    }
+
+    flashGrid.replaceChildren(fragment);
+    flashEmpty.hidden = saleProducts.length > 0;
+
+    for (const button of flashFilters) {
+      button.setAttribute("aria-pressed", String(button.dataset.flashFilter === filter));
+    }
+
+    if (announce) {
+      const activeButton = flashFilters.find((button) => button.dataset.flashFilter === filter);
+      const count = saleProducts.length;
+      flashStatus.textContent = `${activeButton.textContent.trim()}: ${count} ${count === 1 ? "product" : "products"}.`;
+    }
+  }
+
+  for (const button of flashFilters) {
+    button.addEventListener("click", () => {
+      renderFlashSale(button.dataset.flashFilter, true);
+    });
+  }
+
+  flashGrid.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-product-details], [data-product-wishlist]");
+    if (!button) return;
+
+    const card = button.closest("[data-product-id]");
+    const product = productsById.get(card.dataset.productId);
+
+    if (button.hasAttribute("data-product-details")) {
+      showProduct(product, button);
+      return;
+    }
+
+    cards.get(product.id).querySelector("[data-product-wishlist]").click();
+    updateWishlistButton(product, button);
+
+    flashStatus.textContent = wishlist.has(product.id)
+      ? `${product.name} added to your wishlist.`
+      : `${product.name} removed from your wishlist.`;
+  });
+
+  new MutationObserver((changes) => {
+    for (const { target } of changes) {
+      if (!target.hasAttribute("data-product-wishlist")) continue;
+
+      const productId = target.closest("[data-product-id]").dataset.productId;
+      const flashCard = flashGrid.querySelector(`[data-product-id="${CSS.escape(productId)}"]`);
+
+      if (flashCard) {
+        updateWishlistButton(
+          productsById.get(productId),
+          flashCard.querySelector("[data-product-wishlist]")
+        );
+      }
+    }
+  }).observe(track, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["aria-pressed"],
+  });
+
+  renderFlashSale("featured");
+
+  // Newsletter
+
+  const newsletterForm = flashSection.querySelector("#flash-newsletter-form");
+  const emailInput = newsletterForm.elements.email;
+  const subscribeButton = newsletterForm.querySelector('button[type="submit"]');
+  const newsletterStatus = newsletterForm.querySelector("[data-newsletter-status]");
+
+  newsletterForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = emailInput.value.trim().toLowerCase();
+    const endpoint = newsletterForm.dataset.endpoint.trim();
+
+    subscribeButton.disabled = true;
+    newsletterStatus.textContent = "";
+
+    try {
+      if (endpoint) {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+
+        if (!response.ok) throw new Error("Newsletter request failed.");
+
+        newsletterStatus.textContent = "Thanks for subscribing!";
+      } else {
+        const key = "paw-pantry.newsletter";
+        const savedEmails = readStorage(key, []);
+        const emails = Array.isArray(savedEmails) ? savedEmails : [];
+
+        if (emails.includes(email)) {
+          newsletterStatus.textContent = "This email is already saved on this device.";
+          return;
+        }
+
+        localStorage.setItem(key, JSON.stringify([...emails, email]));
+        newsletterStatus.textContent = "Email saved on this device. Mailing list sync is pending.";
+      }
+
+      newsletterForm.reset();
+    } catch {
+      newsletterStatus.textContent = "We couldn't save your email. Please try again.";
+    } finally {
+      subscribeButton.disabled = false;
+    }
+  });
+}
